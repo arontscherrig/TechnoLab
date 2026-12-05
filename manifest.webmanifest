@@ -3,7 +3,7 @@
   "name": "TechnoLab by Cocillos",
   "short_name": "TechnoLab",
   "description": "Offline techno and Guggenmusik groovebox",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101014",
