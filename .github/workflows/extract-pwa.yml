@@ -1,0 +1,33 @@
+name: Extract TechnoLab PWA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/extract-pwa.yml'
+      - 'TechnoLab-PWA-0.16.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract application
+        shell: bash
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib
+          expected = {'index.html','manifest.webmanifest','pwa.js','sw.js','icon-180.png','icon-192.png','icon-512.png', *[f'samples-{i:02}.js' for i in range(1,8)]}
+          with zipfile.ZipFile('TechnoLab-PWA-0.16.zip') as z:
+              assert expected <= set(z.namelist()), 'Incomplete PWA archive'
+              for name in sorted(expected):
+                  pathlib.Path(name).write_bytes(z.read(name))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html manifest.webmanifest pwa.js sw.js icon-*.png samples-*.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract TechnoLab PWA 0.16"
+            git push origin HEAD:main
+          fi
