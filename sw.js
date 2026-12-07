@@ -1,5 +1,5 @@
 const PREFIX='technolab-'+self.registration.scope+'-';
-const CACHE=PREFIX+'0.25';
+const CACHE=PREFIX+'0.26';
 const ASSETS=["./index.html", "./manifest.webmanifest", "./pwa.js", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./samples-01.js", "./samples-02.js", "./samples-03.js", "./samples-04.js", "./samples-05.js", "./samples-06.js", "./samples-07.js"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(a=>new Request(new URL(a,self.registration.scope),{cache:'reload'})));})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
