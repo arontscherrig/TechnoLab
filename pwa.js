@@ -1,5 +1,5 @@
 (()=>{
- const PAGE_VERSION='0.31';
+ const PAGE_VERSION='0.32';
  const $=id=>document.getElementById(id),tag=document.querySelector('.brand .byline small'),control=$('updateControl'),check=$('checkUpdate'),install=$('installUpdate'),dialog=$('updateDialog');
  if(!control||!dialog)return;
  let reg=null,checking=false,installing=false,activeVersion=null,waitingVersion=null,serial=0,observed=new WeakSet();
