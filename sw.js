@@ -1,4 +1,4 @@
-const VERSION='0.28';
+const VERSION='0.29';
 const SAMPLE_REV='original-502-v1';
 const PREFIX='technolab-'+self.registration.scope+'-';
 const CACHE=PREFIX+VERSION;
